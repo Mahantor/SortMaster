@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="FileOrganizerPro.Views.CategoriesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:FileOrganizerPro.Controls"
+    xmlns:models="using:FileOrganizerPro.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" SizeChanged="OnViewportSizeChanged">
+        <StackPanel Padding="24,16,24,20" Spacing="14" MaxWidth="1160">
+
+            <!-- ==================== HEADER ==================== -->
+            <StackPanel x:Name="HeaderBlock" Spacing="4">
+                <TextBlock x:Name="PageTitle"
+                           Text="Categories"
+                           Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock x:Name="PageSubtitle"
+                           Text="Map file extensions to folder names."
+                           Style="{StaticResource PageSubtitleTextStyle}" />
+            </StackPanel>
+
+            <!-- Fill the viewport so the cards reach the bottom edge, while MinHeight
+                 (never MaxHeight) keeps the page scrollable when the window is short. -->
+            <Grid x:Name="WorkGrid" ColumnDefinitions="300,*" ColumnSpacing="14">
+
+                <!-- ==================== CATEGORY LIST ==================== -->
+                <Border x:Name="ListCard" Style="{StaticResource CardStyle}" Padding="14,13,14,12">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="9">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock x:Name="ListTitle"
+                                       Text="Target categories"
+                                       Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock x:Name="ListCount"
+                                       Grid.Column="1"
+                                       Text="0"
+                                       Style="{StaticResource MonoTextStyle}"
+                                       FontSize="11.5"
+                                       VerticalAlignment="Center"
+                                       Foreground="{ThemeResource TextTertiary}" />
+                        </Grid>
+
+                        <Border Grid.Row="1" Style="{StaticResource DividerLineStyle}" />
+
+                        <ListBox x:Name="CategoryList"
+                                 Grid.Row="2"
+                                 SelectionMode="Single"
+                                 Padding="0"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource TileItemStyle}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="OnCategorySelected">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:CategoryItem">
+                                    <Grid ColumnDefinitions="11,*,Auto" ColumnSpacing="9">
+                                        <!-- The tint codes the category for the preview page; the
+                                             name already spells out the initial, so no letter tile. -->
+                                        <Ellipse Width="6"
+                                                 Height="6"
+                                                 Fill="{x:Bind Tint}"
+                                                 VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{x:Bind Name}"
+                                                   FontSize="13"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{ThemeResource TextPrimary}" />
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{x:Bind Count}"
+                                                   Style="{StaticResource MonoTextStyle}"
+                                                   FontSize="11"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{ThemeResource TextTertiary}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+
+                <!-- ==================== EDITOR ==================== -->
+                <Border x:Name="EditorCard" Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowSpacing="12">
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <StackPanel Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="EditorTitle"
+                                           Text="Category"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           CharacterSpacing="-10"
+                                           Foreground="{ThemeResource TextPrimary}"
+                                           OpticalMarginAlignment="TrimSideBearings" />
+                                <TextBlock x:Name="EditorSub"
+                                           Text="0 extensions"
+                                           Style="{StaticResource MetaTextStyle}" />
+                            </StackPanel>
+                            <Button x:Name="DeleteButton"
+                                    Grid.Column="1"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Foreground="{ThemeResource Error}"
+                                    Click="OnDeleteCategory">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE74D;" FontSize="12" />
+                                    <TextBlock x:Name="RemoveText" Text="Remove" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <TextBlock x:Name="ExtHint"
+                                   Grid.Row="1"
+                                   Text="Enter extensions (one per line, without dot):"
+                                   Style="{StaticResource MetaTextStyle}"
+                                   Foreground="{ThemeResource TextSecondary}" />
+
+                        <Border Grid.Row="2"
+                                Style="{StaticResource InsetStyle}"
+                                Padding="0"
+                                Background="{ThemeResource InputBg}"
+                                VerticalAlignment="Stretch">
+                            <TextBox x:Name="ExtBox"
+                                     Style="{StaticResource CodeFieldStyle}"
+                                     MinHeight="150"
+                                     VerticalAlignment="Stretch"
+                                     VerticalContentAlignment="Top"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     TextChanged="OnExtensionsChanged" />
+                        </Border>
+
+                        <StackPanel x:Name="ChipsBlock" Grid.Row="3" Spacing="7" VerticalAlignment="Top">
+                            <TextBlock x:Name="ChipsLabel"
+                                       Text="Live preview"
+                                       Style="{StaticResource MetaTextStyle}" />
+                            <ItemsControl x:Name="PreviewChips">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <controls:ChipWrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border Style="{StaticResource ChipStyle}">
+                                            <TextBlock Text="{x:Bind}"
+                                                       Style="{StaticResource MonoTextStyle}"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource TextSecondary}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <Border Grid.Row="4" Style="{StaticResource DividerLineStyle}" />
+
+                        <Grid Grid.Row="5" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                            <TextBox x:Name="NewCategoryBox"
+                                     Style="{StaticResource FieldStyle}"
+                                     VerticalAlignment="Center"
+                                     PlaceholderText="New category name" />
+                            <Button x:Name="AddButton"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OutlineButtonStyle}"
+                                    Click="OnAddCategory">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE710;" FontSize="11" />
+                                    <TextBlock x:Name="AddText" Text="Add" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="ResetButton"
+                                    Grid.Column="2"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Click="OnResetDefaults">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE72C;" FontSize="12" />
+                                    <TextBlock x:Name="ResetText" Text="Reset Defaults" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="SaveButton"
+                                    Grid.Column="3"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Click="OnSaveRules">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE74E;" FontSize="12" />
+                                    <TextBlock x:Name="SaveText" Text="Save Configuration" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

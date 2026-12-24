@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="FileOrganizerPro.Controls.SettingTile"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- An option is a row in a list, not a tile in a grid: the dividers come from the
+         card, so nothing here needs its own background, border or hover lift. -->
+    <Grid ColumnDefinitions="20,*,Auto" ColumnSpacing="13" MinHeight="46" Padding="0,11">
+        <FontIcon x:Name="IconGlyph"
+                  FontFamily="{ThemeResource IconFont}"
+                  FontSize="15"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center" />
+
+        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+            <TextBlock x:Name="TitleText" Style="{StaticResource Title2TextStyle}" />
+            <TextBlock x:Name="DescText" Style="{StaticResource MetaTextStyle}" />
+        </StackPanel>
+
+        <ContentPresenter x:Name="Slot"
+                          Grid.Column="2"
+                          Content="{x:Bind Control, Mode=OneWay}"
+                          VerticalAlignment="Center" />
+    </Grid>
+</UserControl>

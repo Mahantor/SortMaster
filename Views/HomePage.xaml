@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="FileOrganizerPro.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:FileOrganizerPro.Controls"
+    xmlns:models="using:FileOrganizerPro.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer x:Name="Scroller" Padding="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="Root" Padding="24,16,24,20" Spacing="14" MaxWidth="1160">
+
+            <!-- ==================== COMMAND BAR ==================== -->
+            <Grid x:Name="HeroBar" ColumnDefinitions="*,Auto" ColumnSpacing="14" MinHeight="42">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock x:Name="HeroTitle"
+                               Text="Intelligent File Management"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               CharacterSpacing="-10"
+                               TextTrimming="CharacterEllipsis"
+                               Foreground="{ThemeResource TextPrimary}"
+                               OpticalMarginAlignment="TrimSideBearings" />
+                    <TextBlock x:Name="HeroDesc"
+                               Text="Organize a folder and everything inside it."
+                               Style="{StaticResource MetaTextStyle}"
+                               FontSize="12"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button x:Name="ConfigureButton"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Content="Configure Rules"
+                            Click="OnConfigureClicked" />
+                    <Button x:Name="StartButton"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="OnStartClicked">
+                        <Button.KeyboardAccelerators>
+                            <KeyboardAccelerator Modifiers="Control" Key="S" />
+                        </Button.KeyboardAccelerators>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon x:Name="StartGlyph"
+                                      FontFamily="{ThemeResource IconFont}"
+                                      Glyph="&#xE768;"
+                                      FontSize="11"
+                                      Foreground="{ThemeResource TextOnAccent}" />
+                            <TextBlock x:Name="StartText" Text="Start Organization" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- ==================== WORKBENCH ==================== -->
+            <Grid ColumnDefinitions="*,300" ColumnSpacing="14">
+
+                <!-- ===== source ===== -->
+                <Border x:Name="TargetCard" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="13">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <TextBlock x:Name="TargetTitle" Text="Target directory" Style="{StaticResource SectionTitleTextStyle}" />
+                            <Border Grid.Column="1" Style="{StaticResource BadgeChipStyle}">
+                                <TextBlock x:Name="TargetBadge" Text="DRY RUN READY" Style="{StaticResource BadgeTextStyle}" />
+                            </Border>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBox x:Name="PathBox"
+                                     Style="{StaticResource FieldStyle}"
+                                     FontFamily="{ThemeResource MonoFont}"
+                                     FontSize="12.5"
+                                     PlaceholderText="C:\Users\you\Downloads"
+                                     TextChanged="OnPathChanged" />
+                            <Button x:Name="BrowseButton"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OutlineButtonStyle}"
+                                    Click="OnBrowseClicked">
+                                <Button.KeyboardAccelerators>
+                                    <KeyboardAccelerator Modifiers="Control" Key="O" />
+                                </Button.KeyboardAccelerators>
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE838;" FontSize="12" />
+                                    <TextBlock x:Name="BrowseText" Text="Browse" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <!-- Drop is the same action as Browse, so it reads as one quiet strip
+                             under the field instead of a second call-to-action. -->
+                        <Grid x:Name="DropZone"
+                              Height="42"
+                              AllowDrop="True"
+                              Background="Transparent"
+                              PointerEntered="OnDropPointerEntered"
+                              PointerExited="OnDropPointerExited"
+                              Tapped="OnDropTapped"
+                              DragEnter="OnFolderDragEnter"
+                              DragOver="OnFolderDragOver"
+                              DragLeave="OnFolderDragLeave"
+                              Drop="OnFolderDrop">
+                            <Rectangle x:Name="DropFill" RadiusX="8" RadiusY="8" Fill="{ThemeResource AccentSofter}" Opacity="0" />
+                            <Rectangle x:Name="DropOutline"
+                                       Stroke="{ThemeResource BorderDefault}"
+                                       StrokeThickness="1"
+                                       StrokeDashArray="4 3"
+                                       RadiusX="8"
+                                       RadiusY="8" />
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,0,12,0" VerticalAlignment="Center">
+                                <FontIcon FontFamily="{ThemeResource IconFont}"
+                                          Glyph="&#xE896;"
+                                          FontSize="14"
+                                          VerticalAlignment="Center"
+                                          Foreground="{ThemeResource TextTertiary}" />
+                                <TextBlock x:Name="DropTitle"
+                                           Text="Drop a folder here"
+                                           FontSize="12.5"
+                                           VerticalAlignment="Center"
+                                           Foreground="{ThemeResource TextSecondary}" />
+                                <TextBlock x:Name="DropDesc"
+                                           Text="or click to browse"
+                                           Style="{StaticResource MetaTextStyle}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid x:Name="RecentSection" RowDefinitions="Auto,Auto" RowSpacing="8">
+                            <TextBlock x:Name="RecentTitle" Text="Recent locations" Style="{StaticResource MetaTextStyle}" />
+                            <ScrollViewer Grid.Row="1"
+                                          HorizontalScrollMode="Auto"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollMode="Disabled"
+                                          VerticalScrollBarVisibility="Hidden">
+                                <StackPanel x:Name="RecentPanel" Orientation="Horizontal" Spacing="7" Padding="0,0,0,2" />
+                            </ScrollViewer>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ===== metrics ===== -->
+                <!-- Star rows with hairlines between them: the column has to match the source
+                     card's height, and four centred rows spread evenly read as a scale rather
+                     than as a card with a block of dead space under it. -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Padding="16,13,16,13">
+                    <Grid x:Name="StatsGrid" RowDefinitions="*,Auto,*,Auto,*,Auto,*">
+                        <controls:StatCard x:Name="StatFiles" Grid.Row="0" VerticalAlignment="Center" Value="0" />
+                        <Border Grid.Row="1" Style="{StaticResource DividerLineStyle}" />
+                        <controls:StatCard x:Name="StatCategories" Grid.Row="2" VerticalAlignment="Center" Value="0" />
+                        <Border Grid.Row="3" Style="{StaticResource DividerLineStyle}" />
+                        <controls:StatCard x:Name="StatDuplicates" Grid.Row="4" VerticalAlignment="Center" Value="0" />
+                        <Border Grid.Row="5" Style="{StaticResource DividerLineStyle}" />
+                        <controls:StatCard x:Name="StatTime" Grid.Row="6" VerticalAlignment="Center" Value="0" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ==================== OPTIONS ==================== -->
+            <Border x:Name="OptionsCard" Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <TextBlock x:Name="OptionsTitle" Text="Processing options" Style="{StaticResource SectionTitleTextStyle}" />
+                        <TextBlock x:Name="OptionsHint"
+                                   Grid.Column="1"
+                                   Text="Saved automatically"
+                                   Style="{StaticResource MetaTextStyle}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Border x:Name="ScopeStrip" Style="{StaticResource CalloutStyle}">
+                        <TextBlock x:Name="ScopeNote"
+                                   Text="The target folder and every subfolder inside it are always included."
+                                   Style="{StaticResource BodyTextStyle}"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextSecondary}" />
+                    </Border>
+
+                    <StackPanel>
+                        <controls:SettingTile x:Name="PreviewTile"
+                                              Glyph="&#xE890;"
+                                              Tint="#FF35C5E8">
+                            <controls:SettingTile.Control>
+                                <ToggleSwitch x:Name="DryRunToggle"
+                                              Style="{StaticResource SlimToggleStyle}"
+                                              Toggled="OnDryRunToggled" />
+                            </controls:SettingTile.Control>
+                        </controls:SettingTile>
+
+                        <Border Style="{StaticResource DividerLineStyle}" />
+
+                        <controls:SettingTile x:Name="DuplicateTile"
+                                              Glyph="&#xE8C8;"
+                                              Tint="#FF9E8BFA">
+                            <controls:SettingTile.Control>
+                                <ToggleSwitch x:Name="DuplicateToggle"
+                                              Style="{StaticResource SlimToggleStyle}"
+                                              Toggled="OnDuplicateToggled" />
+                            </controls:SettingTile.Control>
+                        </controls:SettingTile>
+
+                        <Border Style="{StaticResource DividerLineStyle}" />
+
+                        <controls:SettingTile x:Name="FlattenTile"
+                                              Glyph="&#xE74D;"
+                                              Tint="#FFF0B429">
+                            <controls:SettingTile.Control>
+                                <ToggleSwitch x:Name="FlattenToggle"
+                                              Style="{StaticResource SlimToggleStyle}"
+                                              Toggled="OnFlattenToggled" />
+                            </controls:SettingTile.Control>
+                        </controls:SettingTile>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ==================== PROGRESS ==================== -->
+            <Border x:Name="ProgressCard"
+                    Style="{StaticResource CardStyle}"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <TextBlock x:Name="ProgressTitle" Text="Operation progress" Style="{StaticResource SectionTitleTextStyle}" />
+                        <TextBlock x:Name="PercentText"
+                                   Grid.Column="1"
+                                   Text="0%"
+                                   Style="{StaticResource Title2TextStyle}"
+                                   FontFamily="{ThemeResource MonoFont}"
+                                   FontSize="13" />
+                    </Grid>
+
+                    <ProgressBar x:Name="Progress"
+                                 Height="6"
+                                 MinHeight="6"
+                                 CornerRadius="3"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 Value="0"
+                                 Foreground="{ThemeResource Accent}"
+                                 Background="{ThemeResource ProgressTrack}"
+                                 BorderThickness="0" />
+
+                    <TextBlock x:Name="StatusLine"
+                               Text="Ready"
+                               Style="{StaticResource BodyTextStyle}"
+                               FontSize="12.5" />
+
+                    <Border Style="{StaticResource InsetStyle}" Padding="0">
+                        <ListView x:Name="LogList"
+                                  MaxHeight="160"
+                                  Padding="11,7,11,9"
+                                  IsItemClickEnabled="False"
+                                  SelectionMode="None"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  FontFamily="{ThemeResource MonoFont}"
+                                  FontSize="12">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:LogLine">
+                                    <Grid ColumnDefinitions="Auto,11,*" ColumnSpacing="7">
+                                        <TextBlock Text="{x:Bind Time}"
+                                                   FontFamily="{ThemeResource MonoFont}"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource TextTertiary}"
+                                                   VerticalAlignment="Center" />
+                                        <Ellipse Grid.Column="1"
+                                                 Width="6" Height="6"
+                                                 Fill="{x:Bind Tint}"
+                                                 VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{x:Bind Text}"
+                                                   FontFamily="{ThemeResource MonoFont}"
+                                                   FontSize="12"
+                                                   TextWrapping="NoWrap"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{ThemeResource TextSecondary}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Border>
+
+                    <StackPanel x:Name="SummaryPanel" Orientation="Horizontal" Spacing="7" />
+
+                    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+                        <Button x:Name="StopButton"
+                                Style="{StaticResource HaltButtonStyle}"
+                                Click="OnStopClicked">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE71A;" FontSize="11" />
+                                <TextBlock x:Name="StopText" Text="Stop" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="UndoButton"
+                                Grid.Column="1"
+                                Style="{StaticResource OutlineButtonStyle}"
+                                IsEnabled="False"
+                                Click="OnUndoClicked">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Modifiers="Control" Key="Z" />
+                            </Button.KeyboardAccelerators>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontFamily="{ThemeResource IconFont}" Glyph="&#xE7A7;" FontSize="12" />
+                                <TextBlock x:Name="UndoText" Text="Undo" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="UndoHint"
+                                   Grid.Column="3"
+                                   Text="Undo restores the last run only"
+                                   Style="{StaticResource MetaTextStyle}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

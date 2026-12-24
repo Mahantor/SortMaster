@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- Standalone copy: bin and obj live inside this folder, so the transferred source tree
+       builds without depending on the original G:\Build scratch root. -->
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+</Project>

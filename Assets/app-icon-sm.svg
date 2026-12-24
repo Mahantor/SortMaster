@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Small-size artwork (16-48 px). Same neumorphic base as the large icon, but the mark is one
+     saturated indigo folder with a solid white sort glyph: at 24 px a soft-shadow illustration
+     collapses to a 47-level luminance spread, so the figure/ground contrast has to carry the read.
+     The tile is full-bleed at 98% of the canvas. At that size an outer cast shadow would be
+     clipped by the canvas edge and leave dark corners behind the rounded tile, so the raised look
+     is built from an inner top-left highlight and an inner bottom-right shade instead. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFE"/>
+      <stop offset="0.5" stop-color="#E7ECF6"/>
+      <stop offset="1" stop-color="#CBD6E9"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#9FADC9" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="innerShade" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0.55" stop-color="#8494B4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8494B4" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A63F2"/>
+      <stop offset="1" stop-color="#4238C9"/>
+    </linearGradient>
+    <filter id="mark" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#39327F" flood-opacity="0.45"/>
+    </filter>
+    <clipPath id="tileClip">
+      <rect x="5" y="5" width="502" height="502" rx="130"/>
+    </clipPath>
+  </defs>
+
+  <g>
+    <rect x="5" y="5" width="502" height="502" rx="130" fill="url(#tile)"/>
+    <g clip-path="url(#tileClip)">
+      <rect x="5" y="5" width="502" height="502" fill="url(#innerShade)"/>
+    </g>
+    <rect x="7.5" y="7.5" width="497" height="497" rx="127.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  </g>
+
+  <!-- folder + sort glyph -->
+  <g transform="translate(256 252) scale(1.22) translate(-256 -252)">
+    <g filter="url(#mark)">
+      <path fill="url(#folder)" d="M96 176a32 32 0 0 1 32-32h84a26 26 0 0 1 20 10l18 24a22 22 0 0 0 17 8h117a32 32 0 0 1 32 32v148a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32Z"/>
+    </g>
+    <path d="M96 232h320v96a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32Z" fill="#FFFFFF" opacity="0.10"/>
+    <g fill="#FFFFFF">
+      <path d="M196 232l52 62h-32v58h-40v-58h-32z"/>
+      <path d="M316 352l-52-62h32v-58h40v58h32z"/>
+    </g>
+  </g>
+</svg>

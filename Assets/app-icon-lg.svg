@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Large-size artwork (64 px and up): keeps the original concept - neumorphic raised tile, folder
+     holding media cards, sort arrows, add badge - but every element is saturated. The same
+     composition at 24 px is app-icon-sm.svg, which drops the cards because they blur into mush.
+     Tile is full-bleed at 98%; depth comes from an inner highlight and shade, not an outer cast
+     shadow, which the canvas edge would clip into dark corners. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFE"/>
+      <stop offset="0.5" stop-color="#E7ECF6"/>
+      <stop offset="1" stop-color="#CBD6E9"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#9FADC9" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="innerShade" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0.55" stop-color="#8494B4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8494B4" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A63F2"/>
+      <stop offset="1" stop-color="#4238C9"/>
+    </linearGradient>
+    <filter id="mark" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#39327F" flood-opacity="0.45"/>
+    </filter>
+    <filter id="card" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#5A6480" flood-opacity="0.40"/>
+    </filter>
+    <clipPath id="tileClip">
+      <rect x="5" y="5" width="502" height="502" rx="130"/>
+    </clipPath>
+  </defs>
+
+  <g>
+    <rect x="5" y="5" width="502" height="502" rx="130" fill="url(#tile)"/>
+    <g clip-path="url(#tileClip)">
+      <rect x="5" y="5" width="502" height="502" fill="url(#innerShade)"/>
+    </g>
+    <rect x="7.5" y="7.5" width="497" height="497" rx="127.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  </g>
+
+  <g transform="translate(256 262) scale(1.18) translate(-256 -262)">
+    <!-- media cards, poking out above the folder rim -->
+    <g filter="url(#card)">
+      <rect x="124" y="96" width="90" height="126" rx="18" fill="#E05545"/>
+      <rect x="211" y="88" width="90" height="134" rx="18" fill="#1F9D6B"/>
+      <rect x="298" y="96" width="90" height="126" rx="18" fill="#D98A16"/>
+    </g>
+    <g fill="#FFFFFF" opacity="0.92">
+      <path d="M152 132l30 18-30 18z"/>
+      <g>
+        <rect x="232" y="128" width="48" height="40" rx="9"/>
+        <circle cx="244" cy="140" r="5" fill="#1F9D6B"/>
+        <path d="M236 164l12-14 9 10 7-8 12 12z" fill="#1F9D6B"/>
+      </g>
+      <g>
+        <rect x="322" y="140" width="8" height="26" rx="4"/>
+        <rect x="336" y="132" width="8" height="34" rx="4"/>
+        <rect x="350" y="144" width="8" height="22" rx="4"/>
+      </g>
+    </g>
+
+    <!-- folder -->
+    <g filter="url(#mark)">
+      <path fill="url(#folder)" d="M96 204a32 32 0 0 1 32-32h84a26 26 0 0 1 20 10l18 24a22 22 0 0 0 17 8h117a32 32 0 0 1 32 32v148a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32Z"/>
+    </g>
+    <path d="M96 260h320v96a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32Z" fill="#FFFFFF" opacity="0.10"/>
+
+    <g fill="#FFFFFF">
+      <path d="M196 260l52 62h-32v58h-40v-58h-32z"/>
+      <path d="M316 380l-52-62h32v-58h40v58h32z"/>
+    </g>
+
+    <!-- add badge -->
+    <g filter="url(#card)">
+      <circle cx="398" cy="392" r="46" fill="#2FA97C"/>
+      <circle cx="398" cy="392" r="44.5" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g fill="#FFFFFF">
+      <rect x="391" y="368" width="14" height="48" rx="7"/>
+      <rect x="374" y="385" width="48" height="14" rx="7"/>
+    </g>
+  </g>
+</svg>

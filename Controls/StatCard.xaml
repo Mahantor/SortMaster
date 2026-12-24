@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="FileOrganizerPro.Controls.StatCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- A metric is a row, not a card: the label and the number sit on one baseline and the
+         hairline comes from the list the rows live in. -->
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" MinHeight="38" Padding="0,9,0,9">
+        <TextBlock x:Name="LabelText"
+                   FontSize="12.5"
+                   VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"
+                   Foreground="{ThemeResource TextSecondary}" />
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+            <TextBlock x:Name="BadgeText"
+                       Style="{StaticResource MetaTextStyle}"
+                       FontSize="11"
+                       TextWrapping="NoWrap"
+                       Visibility="Collapsed" />
+            <TextBlock x:Name="ValueText"
+                       Style="{StaticResource StatValueTextStyle}"
+                       FontSize="18"
+                       HorizontalAlignment="Right"
+                       MinWidth="42" />
+        </StackPanel>
+    </Grid>
+</UserControl>
